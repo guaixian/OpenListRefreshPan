@@ -1,0 +1,19 @@
+; supervisord 托管示例 (复制为 supervisord.conf 或并入你已有的配置)
+; 程序本身持续运行: config.json 里 "one_shot": false
+[program:refreshdriveuse]
+command=C:\Users\admin\GolandProjects\RefreshDriveUse\RefreshDriveUse.exe -config C:\Users\admin\GolandProjects\RefreshDriveUse\config.yaml
+directory=C:\Users\admin\GolandProjects\RefreshDriveUse
+autostart=true
+autorestart=true
+startsecs=5
+stopwaitsecs=10
+stdout_logfile=C:\Users\admin\GolandProjects\RefreshDriveUse\refresh.log
+stdout_logfile_maxbytes=10MB
+stdout_logfile_backups=3
+redirect_stderr=true
+
+; 常用控制命令:
+;   supervisorctl status
+;   supervisorctl stop refreshdriveuse
+;   supervisorctl start refreshdriveuse
+;   supervisorctl restart refreshdriveuse

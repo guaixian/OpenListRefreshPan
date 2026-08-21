@@ -1,0 +1,16 @@
+; Linux supervisord 托管示例
+; 假设二进制和配置放在 /opt/refreshdriveuse/ , 按需修改
+[program:refreshdriveuse]
+command=/opt/refreshdriveuse/RefreshDriveUse_linux_amd64 -config /opt/refreshdriveuse/config.yaml
+directory=/opt/refreshdriveuse
+user=root                        ; 也可以改成普通用户
+autostart=true                   ; supervisord 启动时自动拉起
+autorestart=true                 ; 崩溃/退出自动重启
+startsecs=5
+stopwaitsecs=30                  ; 大文件上传中收到停止信号时宽限 30 秒
+stopsignal=TERM
+stdout_logfile=/opt/refreshdriveuse/refresh.out.log
+stdout_logfile_maxbytes=20MB
+stdout_logfile_backups=3
+redirect_stderr=true
+environment=HOME="/root"         ; 有些环境需要, 可按需删

@@ -1,0 +1,21 @@
+# 编译产物
+RefreshDriveUse.exe
+dist/
+
+# 敏感配置与凭据(绝不能提交)
+config.yaml
+notify_creds.yaml
+
+# 运行状态与日志
+state.yaml
+pics_state.yaml
+*.log
+*.tmp
+
+# 运行生成的目录
+pool/
+pics/
+pics_ext/
+
+# IDE
+.idea/
